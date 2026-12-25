@@ -1,43 +1,55 @@
 # Blood Mono
 
-A code font whose dots are drops of blood.
+A variable monospace typeface for programming, designed for [Blood Code](https://github.com/decocereus/blood-code).
 
-![Blood Mono in Light, Regular and Bold, with the drops in 0, i and the semicolon, some code, and arrows](docs/blood-mono.png)
+[Download the variable TTF](https://github.com/decocereus/blood-mono/raw/refs/heads/main/fonts/BloodMono%5Bwght%5D.ttf) · [Download WOFF2](https://github.com/decocereus/blood-mono/raw/refs/heads/main/fonts/BloodMono.woff2)
 
-Every letter is a pen stroke with round ends. The dots on i and j, the full stop, the colon and the mark inside the zero are drops. It was drawn for [Blood Code](https://github.com/decocereus/blood-code), and works anywhere.
+![Blood Mono in five weights from Light to Bold, with enlarged details of the zero, lowercase i and semicolon, a Blood code sample and programming ligatures.](docs/blood-mono.png)
 
-- One variable file, weights 300 to 700. 25 KB as WOFF2.
-- 199 characters: ASCII, most of Latin-1, €, ₹, arrows, comparison signs, ticks and light box lines.
-- Nine ligatures: `->` `=>` `<-` `!=` `==` `<=` `>=` `|>` `::`
-- `0O`, `1lI|` and `rn m` are easy to tell apart.
+The drop inside `0` distinguishes it from `O`. The same shape appears above `i` and `j` and in punctuation. The numeral `1`, lowercase `l`, uppercase `I` and vertical bar `|` each have a distinct silhouette.
 
-## Install
+## Weights and ligatures
 
-Download `BloodMono[wght].ttf` from [`fonts/`](fonts), open it, and choose **Blood Mono** in your editor or terminal.
+One variable font covers weights from Light (300) to Bold (700). Every character keeps the same width as you change the weight, so columns stay aligned.
 
-On a website, with `fonts/BloodMono.woff2`:
+Nine programming ligatures span two character cells each.
+
+```text
+->  =>  <-  !=  ==  <=  >=  |>  ::
+```
+
+To try your own code at different sizes and weights, clone the repository and open [the interactive specimen](docs/specimen.html) in a browser.
+
+## Install in an editor or terminal
+
+Download [the TTF](fonts/BloodMono%5Bwght%5D.ttf), install it with your system’s font manager, then select **Blood Mono** in your editor or terminal. Enable contextual alternates if your editor requires them for ligatures.
+
+## Use on the web
+
+Copy [BloodMono.woff2](fonts/BloodMono.woff2) next to your stylesheet. The variable WOFF2 file is about 25 KB.
 
 ```css
 @font-face {
   font-family: "Blood Mono";
   src: url("BloodMono.woff2") format("woff2");
   font-weight: 300 700;
+  font-display: swap;
 }
 
-code {
+code, pre {
   font-family: "Blood Mono", ui-monospace, monospace;
 }
 ```
 
-To turn the ligatures off, set `font-variant-ligatures: none`, or your editor's ligature setting.
+Set `font-variant-ligatures: none` to display the original characters separately.
 
-## State
+## Character coverage
 
-This is version 0.1. There is no italic yet, no heavy or double box lines, and no Cyrillic or Greek. Letters it lacks come from your next font.
+Version 0.1 includes 199 visible characters covering ASCII, most of Latin-1, currency symbols including € and ₹, arrows, comparison signs, check marks and light box drawing. Use a fallback font for Greek, Cyrillic and heavy or double box drawing. The family currently ships in upright styles only.
 
-## Change it
+## Build from source
 
-The letters are text in [`sources/letters.py`](sources/letters.py): one line of strokes for each, on a grid of 600 by 1000. `sources/pen.py` turns strokes into outlines and drops, and `sources/build.py` writes the font.
+Each glyph starts as a series of strokes on a 600 × 1,000 unit grid in [letters.py](sources/letters.py). [pen.py](sources/pen.py) draws the outlines and drops. [build.py](sources/build.py) combines the weights into variable TTF and WOFF2 files.
 
 ```sh
 python3 -m venv .venv
@@ -45,8 +57,6 @@ python3 -m venv .venv
 .venv/bin/python sources/build.py fonts
 ```
 
-Open `docs/specimen.html` to look at the result.
+## License
 
-## Licence
-
-[MIT](LICENSE). Use it, change it, ship it, and keep the notice with it.
+[MIT](LICENSE). Include the copyright and license notice when redistributing the font.

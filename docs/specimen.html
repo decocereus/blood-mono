@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blood Mono</title>
+<style>
+@font-face { font-family: "Blood Mono"; src: url("../fonts/BloodMono.woff2") format("woff2"); font-weight: 300 700 }
+:root { color-scheme: light dark; --bg: light-dark(#fff, #0d0b0b); --fg: light-dark(#0b0909, #f3efef); --dim: light-dark(#5d5757, #a49c9c); --line: light-dark(#e4dfdf, #2c2626); --red: light-dark(#c60019, #f2384c) }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/1.6 "Blood Mono", ui-monospace, monospace }
+main { max-width: 1120px; margin: 0 auto; padding: 56px 28px 80px }
+h1 { font-weight: 500; font-size: clamp(44px, 11.5vw, 148px); line-height: 1; letter-spacing: -.05em; margin: 0 0 40px -.04em }
+h2 { font-weight: 600; font-size: 18px; margin: 72px 0 16px }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 0 0 12px }
+label { display: flex; align-items: center; gap: 12px }
+output { min-width: 3ch }
+input { accent-color: var(--red); width: 180px }
+#try { font-size: 34px; line-height: 1.35; min-height: 5.4em; padding: 20px 0; border-block: 1px solid var(--line); white-space: pre-wrap; overflow-wrap: anywhere }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 40px 56px }
+pre { margin: 0; font: inherit; overflow-x: auto }
+.weights { font-size: clamp(20px, 3.4vw, 34px); line-height: 1.4 }
+.dim { color: var(--dim) }
+.all { display: grid; grid-template-columns: repeat(auto-fill, minmax(52px, 1fr)); gap: 1px; padding: 0; margin: 0; list-style: none; font-size: 26px }
+.all li { aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); margin: 0 -1px -1px 0 }
+.liga { font-size: 40px; display: flex; flex-wrap: wrap; gap: 8px 40px }
+</style>
+</head>
+<body>
+<main>
+<h1>Blood Mono</h1>
+
+<div class="controls">
+<label>Weight <input id="weight" type="range" min="300" max="700" value="400"><output id="weight-now">400</output></label>
+<label>Size <input id="size" type="range" min="12" max="96" value="34"><output id="size-now">34</output></label>
+</div>
+<div id="try" contenteditable="plaintext-only" spellcheck="false" role="textbox" aria-multiline="true" aria-label="Type to try Blood Mono">if (pulse != 0 &amp;&amp; beats &gt;= 60) =&gt; "alive: 0123456789"
+Sphinx of black quartz, judge my vow.</div>
+
+<h2>In code</h2>
+<div class="pair">
+<pre>pub fn ago(minutes: int) -> str {
+    if minutes &lt; 1 { return "now" }
+    if minutes &lt; 60 { return "${minutes}m" }
+    let hours = minutes / 60
+    if hours &lt; 24 { return "${hours}h" }
+    return "${hours / 24}d"
+}</pre>
+<pre>┌──────────┬─────────┐
+│ illicit  │ 0O 1lI| │
+├──────────┼─────────┤
+│ corner   │ rn m {} │
+│ ✓ passed │ ✗ torn  │
+└──────────┴─────────┘</pre>
+</div>
+
+<h2>Weights</h2>
+<div class="weights">
+<div style="font-weight:300">Light, jiggling</div>
+<div style="font-weight:400">Regular, jiggling</div>
+<div style="font-weight:500">Medium, jiggling</div>
+<div style="font-weight:600">Semibold, jiggling</div>
+<div style="font-weight:700">Bold, jiggling</div>
+</div>
+
+<h2>Ligatures</h2>
+<div class="liga"><span>-&gt;</span><span>=&gt;</span><span>&lt;-</span><span>!=</span><span>==</span><span>&lt;=</span><span>&gt;=</span><span>|&gt;</span><span>::</span></div>
+
+<h2>Every character</h2>
+<ul class="all"><li>!</li><li>&quot;</li><li>#</li><li>$</li><li>%</li><li>&amp;</li><li>&#x27;</li><li>(</li><li>)</li><li>*</li><li>+</li><li>,</li><li>-</li><li>.</li><li>/</li><li>0</li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>:</li><li>;</li><li>&lt;</li><li>=</li><li>&gt;</li><li>?</li><li>@</li><li>A</li><li>B</li><li>C</li><li>D</li><li>E</li><li>F</li><li>G</li><li>H</li><li>I</li><li>J</li><li>K</li><li>L</li><li>M</li><li>N</li><li>O</li><li>P</li><li>Q</li><li>R</li><li>S</li><li>T</li><li>U</li><li>V</li><li>W</li><li>X</li><li>Y</li><li>Z</li><li>[</li><li>\</li><li>]</li><li>^</li><li>_</li><li>`</li><li>a</li><li>b</li><li>c</li><li>d</li><li>e</li><li>f</li><li>g</li><li>h</li><li>i</li><li>j</li><li>k</li><li>l</li><li>m</li><li>n</li><li>o</li><li>p</li><li>q</li><li>r</li><li>s</li><li>t</li><li>u</li><li>v</li><li>w</li><li>x</li><li>y</li><li>z</li><li>{</li><li>|</li><li>}</li><li>~</li><li>¡</li><li>£</li><li>¦</li><li>§</li><li>©</li><li>«</li><li>¬</li><li>°</li><li>±</li><li>·</li><li>»</li><li>¿</li><li>À</li><li>Á</li><li>Â</li><li>Ã</li><li>Ä</li><li>Å</li><li>Ç</li><li>È</li><li>É</li><li>Ê</li><li>Ë</li><li>Ì</li><li>Í</li><li>Î</li><li>Ï</li><li>Ñ</li><li>Ò</li><li>Ó</li><li>Ô</li><li>Õ</li><li>Ö</li><li>×</li><li>Ø</li><li>Ù</li><li>Ú</li><li>Û</li><li>Ü</li><li>Ý</li><li>ß</li><li>à</li><li>á</li><li>â</li><li>ã</li><li>ä</li><li>å</li><li>ç</li><li>è</li><li>é</li><li>ê</li><li>ë</li><li>ì</li><li>í</li><li>î</li><li>ï</li><li>ñ</li><li>ò</li><li>ó</li><li>ô</li><li>õ</li><li>ö</li><li>÷</li><li>ø</li><li>ù</li><li>ú</li><li>û</li><li>ü</li><li>ý</li><li>ÿ</li><li>ć</li><li>ı</li><li>ń</li><li>ś</li><li>ź</li><li>–</li><li>—</li><li>‘</li><li>’</li><li>“</li><li>”</li><li>•</li><li>…</li><li>€</li><li>₹</li><li>←</li><li>↑</li><li>→</li><li>↓</li><li>≠</li><li>≤</li><li>≥</li><li>─</li><li>│</li><li>┌</li><li>┐</li><li>└</li><li>┘</li><li>├</li><li>┤</li><li>┬</li><li>┴</li><li>┼</li><li>✓</li><li>✗</li></ul>
+</main>
+<script>
+for (const [id, set] of [["weight", v => ["fontWeight", v]], ["size", v => ["fontSize", v + "px"]]]) {
+  const input = document.getElementById(id)
+  input.oninput = () => { const [key, value] = set(input.value); document.getElementById("try").style[key] = value; document.getElementById(id + "-now").value = input.value }
+}
+</script>
+</body>
+</html>

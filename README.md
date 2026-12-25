@@ -57,6 +57,10 @@ python3 -m venv .venv
 .venv/bin/python sources/build.py fonts
 ```
 
+## Bug reports
+
+[Bug reports](https://github.com/decocereus/blood-mono/issues/new) are welcome. We don’t accept pull requests.
+
 ## License
 
 [MIT](LICENSE). Include the copyright and license notice when redistributing the font.
